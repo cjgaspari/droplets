@@ -1,6 +1,36 @@
 # Droplets
 
-A Liquid Glass overlay for a computer-use agent, as an app to play with. There is no agent behind it: requests are pretend, and no real file or app is ever touched. It shares its name with the leading one of its four styles.
+Droplets is a research project about one question: how should an agent that uses your computer be laid out on the screen?
+
+It is a macOS app with four Liquid Glass overlays to try and compare. There is no agent behind it: requests are pretend, and no real file or app is ever touched.
+
+## The goal
+
+A chat assistant has a window of its own. An agent that clicks and types in your apps does not: it works in the same place you do, on top of the things it is working on. Its interface has to say what is going on without getting in the way of you or the agent.
+
+The questions this project explores:
+
+- **Place.** Where does the overlay sit, and what happens when it covers something the agent has to click?
+- **Progress.** How much of the plan should show, and when does it become noise? What does a finished step still have to tell you?
+- **Permission.** How does the agent ask before it acts, so that you know what you are agreeing to?
+- **Control.** How do you stop it, take over the mouse, resume, or undo what it did?
+- **Endings.** How do "done", "only shown", "declined", "stopped" and "failed" differ at a glance?
+- **Quiet.** What is left on the screen when nothing is going on?
+
+Each style is a different answer:
+
+- **Skyfall Glass.** A request card above a bar at the bottom of the screen, the layout of the original Skyfall.
+- **Droplets.** An island under the menu bar. The target app, the steps and Stop split off it as drops and merge back.
+- **Rail.** A column at the edge of the screen, with a tile for each step.
+- **Spotlight.** A command field in the upper middle, with the steps listed under it like search results.
+
+All four show the same 21 states of the same requests, so that a comparison is about the layout and not about the content. No style has been chosen yet. Droplets leads, and the project is named after it.
+
+## Where it came from
+
+It started as a redesign of [Skyfall](https://github.com/PycKamil/skyfall) by Kamil Pyć, an open source computer-use agent for macOS that runs its models on the Mac. The first step was a mockup of its overlay in several Liquid Glass styles. Droplets was then built into a copy of the real app, to see it at work.
+
+The interface turned out to be a subject of its own, so it moved here, without the agent. That leaves out the models, voice and system permissions, and makes every state easy to reach, repeat and adjust. What was learned here can go back into a real agent: the overlay is driven by the kind of events an agent sends.
 
 ## Run
 
@@ -33,4 +63,4 @@ The name on screen is in one place: `Product.name` in `Session/Vocabulary.swift`
 
 ## Credits
 
-The overlay was designed as a new interface for [Skyfall](https://github.com/PycKamil/skyfall) by Kamil Pyć, and parts of the source come from there under the MIT License. Keep `LICENSE` with every copy.
+Parts of the source come from [Skyfall](https://github.com/PycKamil/skyfall) by Kamil Pyć, under the MIT License. Keep `LICENSE` with every copy.
