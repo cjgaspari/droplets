@@ -45,14 +45,15 @@ final class LiveDroplets {
 
     // MARK: Practice window
 
-    func showPractice() {
-        let window = practice ?? makePractice()
+    /// Showing what the live request does, or that of another player.
+    func showPractice(of other: RequestPlayer? = nil) {
+        let window = practice ?? makePractice(of: other ?? player)
         practice = window
         window.orderFrontRegardless()
         isPracticeShown = true
     }
 
-    private func makePractice() -> NSWindow {
+    private func makePractice(of player: RequestPlayer) -> NSWindow {
         let window = NSWindow(
             contentRect: NSRect(origin: .zero, size: PracticeFinder.size),
             styleMask: [.titled, .closable, .miniaturizable, .fullSizeContentView], backing: .buffered, defer: false)

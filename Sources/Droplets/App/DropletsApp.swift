@@ -81,7 +81,7 @@ struct DropletsApp: App {
         .windowToolbarStyle(.unified(showsTitle: false))
         .defaultSize(width: 1280, height: 820)
         .restorationBehavior(.disabled)
-        .defaultLaunchBehavior(CommandLine.arguments.contains("--live") ? .suppressed : .presented)
+        .defaultLaunchBehavior(CommandLine.arguments.contains { ["--live", "--over-desktop"].contains($0) } ? .suppressed : .presented)
         .commands { RequestCommands(app: app) }
 
         Settings { SettingsView(app: app) }
@@ -94,6 +94,8 @@ extension AppModel {
     /// For pictures and scripts: `--style droplets --state confirm --step 1`,
     /// `--wallpaper night`, `--appearance dark`, `--demo`, and `--live` for the
     /// overlay on the desktop, which then takes the state and the demo.
+    /// `--over-desktop` lays any `--style` over the real desktop, beside the
+    /// practice window and without the preview window.
     /// `--settings` opens Settings too, and `--tour` goes through every state.
     fileprivate func applyLaunchArguments() {
         let arguments = CommandLine.arguments
@@ -111,6 +113,10 @@ extension AppModel {
             live.turnOn()
         }
         let player = isLive ? live.player : model.player
+        if arguments.contains("--over-desktop") {
+            live.showPractice(of: player)
+            model.previewOverDesktop = true
+        }
         if let moment: Moment = value("--state") { player.jump(to: moment) }
         if let step { player.openStep(step) }
         if arguments.contains("--demo") { player.playDemo() }

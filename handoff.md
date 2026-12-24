@@ -34,6 +34,8 @@ A project of its own for the overlay UI: the preview with all styles, the full D
 - For pictures, start the app with `open -n ... --args`, one copy at a time: started directly it may get no window, and covered windows stop drawing. `--tour` goes through every state and prints its name.
 - `FittingScroll` lets the steps give way when a style runs out of room; `PreviewStyleTests` checks that every state fits the smallest window.
 
+- The pictures and videos of the README are in `docs/media`: the whole display on the normal desktop, other apps hidden, with the default look. `--live --demo` runs the Droplets, and `--over-desktop --style rail --demo` any other style. GitHub plays no video from the repository inside a README, so the first one is an animated WebP and the videos are links.
+
 ## Status
 
 - **The style is not decided.** Droplets leads, but its user has noticed pain points in use. They have not said which yet: ask, do not guess.
